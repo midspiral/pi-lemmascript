@@ -39,7 +39,7 @@ method findValidCutPoints (entries : Array SessionEntry) (startIndex : Int) (end
       invariant invariant_1: (startIndex ≤ i : Prop)
       invariant invariant_2: (∀ k : Nat, k < cutPoints.size → startIndex ≤ cutPoints[k]! ∧ cutPoints[k]! < endIndex : Prop)
       invariant invariant_3: (∀ k : Nat, k < cutPoints.size → ¬(Pure.isToolResultMessage entries[(cutPoints[k]!).toNat]!) : Prop)
-      decreasing (endIndex - i).toNat
+      decreasing ((endIndex : Int) - (i : Int)).toNat
     do
       let entry := entries[i.toNat]!
       if (match entry with | .compaction .. => true | _ => false) then
@@ -60,14 +60,14 @@ method findTurnStartIndex (entries : Array SessionEntry) (entryIndex : Int) (sta
     while i ≥ startIndex
       invariant invariant_1: (i ≤ entryIndex : Prop)
       invariant invariant_2: (∀ (_h3 : (_loopRet.isSome) = true), (if _h2 : ((_loopRet).get (by grind)) = -1 then True else ((if _h1 : (if _h0 : startIndex ≤ ((_loopRet).get (by grind)) then (((_loopRet).get (by grind)) ≤ entryIndex) else False) then (Pure.isTurnStarter entries[(((_loopRet).get (by grind))).toNat]!) else False))) : Prop)
-      decreasing (i - startIndex + 1).toNat
+      decreasing ((i : Int) - (startIndex : Int) + 1).toNat
       done_with (true : Prop)
     do
       let _t0 ← isTurnStartEntry entries[i.toNat]!
       if _t0 then
         _loopRet := some i
         break
-      i := i - 1
+      i := (i : Int) - (1 : Int)
     if h__loopRet : (_loopRet).isSome = true then
       let _loopRet_val := (_loopRet).get h__loopRet
       return _loopRet_val
@@ -77,9 +77,9 @@ method findTurnStartIndex (entries : Array SessionEntry) (entryIndex : Int) (sta
 method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex : Int) (keepRecentTokens : Int) returns (res : CutPointResult)
   requires require_1: (0 ≤ startIndex : Prop)
   requires require_2: (endIndex ≤ entries.size : Prop)
-  requires require_3: (∀ j : Nat, startIndex < j → j < endIndex → Pure.isToolResultMessage entries[j]! → (match entries[j - 1]! with | .message .. => true | _ => false) : Prop)
+  requires require_3: (∀ j : Nat, startIndex < j → j < endIndex → Pure.isToolResultMessage entries[j]! → (match entries[((j : Int) - (1 : Int)).toNat]! with | .message .. => true | _ => false) : Prop)
   ensures ensures_1: (startIndex ≤ res.firstKeptEntryIndex ∧ res.firstKeptEntryIndex < endIndex ∧ ¬(Pure.isToolResultMessage entries[(res.firstKeptEntryIndex).toNat]!) ∨ res.firstKeptEntryIndex = startIndex : Prop)
-  ensures ensures_2: ((∀ j : Nat, res.firstKeptEntryIndex ≤ j → j < endIndex → Pure.isToolResultMessage entries[j]! → 0 ≤ j - 1 ∧ res.firstKeptEntryIndex ≤ j - 1 ∧ (match entries[j - 1]! with | .message .. => true | _ => false)) ∨ res.firstKeptEntryIndex = startIndex : Prop)
+  ensures ensures_2: ((∀ j : Nat, res.firstKeptEntryIndex ≤ j → j < endIndex → Pure.isToolResultMessage entries[j]! → 0 ≤ (j : Int) - (1 : Int) ∧ res.firstKeptEntryIndex ≤ (j : Int) - (1 : Int) ∧ (match entries[((j : Int) - (1 : Int)).toNat]! with | .message .. => true | _ => false)) ∨ res.firstKeptEntryIndex = startIndex : Prop)
   ensures ensures_3: (res.isSplitTurn → 0 ≤ res.turnStartIndex ∧ res.turnStartIndex < entries.size ∧ startIndex ≤ res.turnStartIndex ∧ res.turnStartIndex ≤ res.firstKeptEntryIndex ∧ Pure.isTurnStarter entries[(res.turnStartIndex).toNat]! : Prop)
   do
     let _t1 ← findValidCutPoints entries startIndex endIndex
@@ -88,7 +88,7 @@ method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex 
       return { firstKeptEntryIndex := startIndex, turnStartIndex := -1, isSplitTurn := false }
     let mut accumulatedTokens : Int := 0
     let mut cutIndex : Int := cutPoints[0]!
-    let mut i : Int := endIndex - 1
+    let mut i : Int := (endIndex : Int) - (1 : Int)
     while i ≥ startIndex
       invariant invariant_1: (i < endIndex : Prop)
       invariant invariant_2: (startIndex ≤ cutIndex : Prop)
@@ -96,13 +96,13 @@ method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex 
       invariant invariant_4: (¬(Pure.isToolResultMessage entries[cutIndex.toNat]!) : Prop)
       invariant invariant_5: (∀ k : Nat, k < cutPoints.size → startIndex ≤ cutPoints[k]! ∧ cutPoints[k]! < endIndex : Prop)
       invariant invariant_6: (∀ k : Nat, k < cutPoints.size → ¬(Pure.isToolResultMessage entries[(cutPoints[k]!).toNat]!) : Prop)
-      decreasing (i - startIndex + 1).toNat
+      decreasing ((i : Int) - (startIndex : Int) + 1).toNat
       done_with (true : Prop)
     do
       let entry := entries[i.toNat]!
       let messageTokens := ((sessionEntryToContextMessages entry).foldl (fun sum message => sum + estimateTokens message) 0)
       if messageTokens = 0 then
-        i := i - 1
+        i := (i : Int) - (1 : Int)
       else
         accumulatedTokens := accumulatedTokens + messageTokens
         if accumulatedTokens ≥ keepRecentTokens then
@@ -113,7 +113,7 @@ method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex 
             invariant invariant_9: (¬(Pure.isToolResultMessage entries[cutIndex.toNat]!) : Prop)
             invariant invariant_10: (∀ k : Nat, k < cutPoints.size → startIndex ≤ cutPoints[k]! ∧ cutPoints[k]! < endIndex : Prop)
             invariant invariant_11: (∀ k : Nat, k < cutPoints.size → ¬(Pure.isToolResultMessage entries[(cutPoints[k]!).toNat]!) : Prop)
-            decreasing cutPoints.size - c
+            decreasing Int.toNat ((cutPoints.size : Int) - (c : Int))
             done_with (true : Prop)
           do
             if cutPoints[c]! ≥ i then
@@ -121,18 +121,18 @@ method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex 
               break
             c := c + 1
           break
-        i := i - 1
+        i := (i : Int) - (1 : Int)
     while cutIndex > startIndex
       invariant invariant_12: (startIndex ≤ cutIndex : Prop)
       invariant invariant_13: (cutIndex < endIndex : Prop)
       invariant invariant_14: (¬(Pure.isToolResultMessage entries[cutIndex.toNat]!) : Prop)
-      decreasing (cutIndex - startIndex).toNat
+      decreasing ((cutIndex : Int) - (startIndex : Int)).toNat
       done_with (true : Prop)
     do
-      let prevEntry := entries[(cutIndex - 1).toNat]!
+      let prevEntry := entries[((cutIndex : Int) - (1 : Int)).toNat]!
       if (match prevEntry with | .compaction .. => true | _ => false) || (sessionEntryToContextMessages prevEntry).size > 0 then
         break
-      cutIndex := cutIndex - 1
+      cutIndex := (cutIndex : Int) - (1 : Int)
     let cutEntry := entries[cutIndex.toNat]!
     let _t2 ← isTurnStartEntry cutEntry
     let startsTurn := _t2
