@@ -113,7 +113,7 @@ method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex 
             invariant invariant_9: (¬(Pure.isToolResultMessage entries[cutIndex.toNat]!) : Prop)
             invariant invariant_10: (∀ k : Nat, k < cutPoints.size → startIndex ≤ cutPoints[k]! ∧ cutPoints[k]! < endIndex : Prop)
             invariant invariant_11: (∀ k : Nat, k < cutPoints.size → ¬(Pure.isToolResultMessage entries[(cutPoints[k]!).toNat]!) : Prop)
-            decreasing Int.toNat ((cutPoints.size : Int) - (c : Int))
+            decreasing cutPoints.size - c
             done_with (true : Prop)
           do
             if cutPoints[c]! ≥ i then

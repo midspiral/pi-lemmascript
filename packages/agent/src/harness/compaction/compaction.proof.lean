@@ -24,12 +24,7 @@ prove_correct findCutPoint by
   velvet_vcgen [findCutPoint] with
     (expose_names
      first
-       (case termination => tactic =>
-         first
-         | omega
-         | (dsimp only [Nat.cast, NatCast.natCast] at *
-            simp only [Int.ofNat_eq_natCast] at *
-            omega))
+       (case termination => tactic => omega)
        (finish [Pure.isToolResultMessage, Pure.isTurnStarter])
        (tactic =>
          first

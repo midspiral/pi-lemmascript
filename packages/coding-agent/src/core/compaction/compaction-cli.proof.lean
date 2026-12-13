@@ -73,14 +73,7 @@ prove_correct findCutPoint by
        (tactic =>
          first
          -- This nested loop needs a fresh VC generation pass.
-         | (solve | velvet_vcgen with
-             (expose_names
-              first
-                (case termination => tactic =>
-                  dsimp only [Nat.cast, NatCast.natCast] at *
-                  simp only [Int.ofNat_eq_natCast] at *
-                  omega)
-                (finish (splits := 0))))
+         | (solve | velvet_vcgen with finish (splits := 0))
          | omega
          -- Every retained tool result keeps its tool-use entry.
          | (left
