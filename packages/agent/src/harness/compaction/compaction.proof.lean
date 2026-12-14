@@ -31,9 +31,11 @@ prove_correct findCutPoint by
          | omega
          | (left
             intro j hcj hje htr
-            have hjne : cutIndex ≠ (↑j : Int) := fun he =>
+            dsimp only [Nat.cast, NatCast.natCast] at *
+            simp only [Int.ofNat_eq_natCast] at *
+            have hjne : cutIndex ≠ (j : Int) := fun he =>
               invariant_14 (by rw [show cutIndex.toNat = j from by omega]; exact htr)
-            exact ⟨by omega, by grind, require_3 j (by grind) hje htr⟩)
+            exact ⟨by omega, by omega, require_3 j (by omega) hje htr⟩)
          | (intro hsplit
             rcases ensures_1_1 with h1 | ⟨hsx, hxc, hts⟩
             · subst h1; simp_all

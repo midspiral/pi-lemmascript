@@ -14,11 +14,11 @@ namespace Pure
 
 def compareVersions (v1 : ChangelogEntry) (v2 : ChangelogEntry) : Int :=
   if v1.major ≠ v2.major then
-    v1.major - v2.major
+    (v1.major : Int) - (v2.major : Int)
   else
     if v1.minor ≠ v2.minor then
-      v1.minor - v2.minor
+      (v1.minor : Int) - (v2.minor : Int)
     else
-      v1.patch - v2.patch
+      (v1.patch : Int) - (v2.patch : Int)
 
 end Pure

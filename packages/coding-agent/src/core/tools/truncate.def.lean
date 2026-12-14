@@ -36,7 +36,7 @@ method truncateHead (content : String) (options : TruncationOptions) returns (re
       invariant invariant_3: (i = 0 ∨ i ≤ maxLines : Prop)
       invariant invariant_4: (outputLinesArr.size = i : Prop)
       invariant invariant_5: (outputBytesCount ≤ maxBytes : Prop)
-      decreasing (lines.size - i).toNat
+      decreasing ((lines.size : Int) - (i : Int)).toNat
       done_with (true : Prop)
     do
       let line := lines[i.toNat]!
@@ -70,11 +70,11 @@ method truncateTail (content : String) (options : TruncationOptions) returns (re
     let mut outputBytesCount : Int := 0
     let mut truncatedBy : String := "lines"
     let mut lastLinePartial : Bool := false
-    let mut i : Int := lines.size - 1
+    let mut i : Int := (lines.size : Int) - (1 : Int)
     while i ≥ 0 && outputLinesArr.size < maxLines && truncatedBy ≠ "bytes"
       invariant invariant_1: (i ≥ -1 : Prop)
       invariant invariant_2: (lastLinePartial → truncatedBy = "bytes" : Prop)
-      invariant invariant_3: (truncatedBy ≠ "bytes" → ¬(lastLinePartial) → outputLinesArr.size = lines.size - 1 - i : Prop)
+      invariant invariant_3: (truncatedBy ≠ "bytes" → ¬(lastLinePartial) → outputLinesArr.size = (lines.size : Int) - (1 : Int) - (i : Int) : Prop)
       invariant invariant_4: (truncatedBy = "bytes" → outputLinesArr.size ≤ lines.size : Prop)
       invariant invariant_5: (outputLinesArr.size = 0 ∨ outputLinesArr.size ≤ maxLines : Prop)
       invariant invariant_6: (outputBytesCount ≤ maxBytes ∨ outputBytesCount = 0 ∨ lastLinePartial : Prop)
@@ -93,7 +93,7 @@ method truncateTail (content : String) (options : TruncationOptions) returns (re
       else
         outputLinesArr := (#[line] ++ outputLinesArr)
         outputBytesCount := outputBytesCount + lineBytes
-      i := i - 1
+      i := (i : Int) - (1 : Int)
     if outputLinesArr.size ≥ maxLines && outputBytesCount ≤ maxBytes then
       truncatedBy := "lines"
     let outputContent := (String.intercalate "\n" outputLinesArr.toList)
