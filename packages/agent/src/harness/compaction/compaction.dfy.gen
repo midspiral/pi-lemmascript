@@ -216,7 +216,7 @@ method findCutPoint(entries: seq<SessionTreeEntry>, startIndex: int, endIndex: i
   }
   var cutEntry := entries[cutIndex];
   var isUserMessage := (cutEntry.message? && cutEntry.message.role.user?);
-  var i_branch0: int := *;
+  var i_branch0: int;
   if isUserMessage {
     i_branch0 := -1;
   } else {

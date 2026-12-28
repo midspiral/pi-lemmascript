@@ -232,7 +232,7 @@ method findCutPoint(entries: seq<SessionEntry>, startIndex: int, endIndex: int, 
   var cutEntry := entries[cutIndex];
   var i_t2 := isTurnStartEntry(cutEntry);
   var startsTurn := i_t2;
-  var i_branch0: int := *;
+  var i_branch0: int;
   if startsTurn {
     i_branch0 := -1;
   } else {

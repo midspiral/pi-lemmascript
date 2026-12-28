@@ -143,11 +143,11 @@ method findCutPoint (entries : Array SessionTreeEntry) (startIndex : Int) (endIn
         cutIndex := (cutIndex : Int) - (1 : Int)
     let cutEntry := entries[cutIndex.toNat]!
     let isUserMessage := (match cutEntry with | .message .. => true | _ => false) && ((match cutEntry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.user
-    let mut _branch0 : Int := (default : Int)
-    if isUserMessage then
-      _branch0 := -1
-    else
-      let _t1 ← findTurnStartIndex entries cutIndex startIndex
-      _branch0 := _t1
+    let _branch0 : Int ← (do
+      if isUserMessage then
+        return -1
+      else
+        let _t1 ← findTurnStartIndex entries cutIndex startIndex
+        return _t1)
     let turnStartIndex := _branch0
     return { firstKeptEntryIndex := cutIndex, turnStartIndex := turnStartIndex, isSplitTurn := !(isUserMessage) && turnStartIndex ≠ -1 }
