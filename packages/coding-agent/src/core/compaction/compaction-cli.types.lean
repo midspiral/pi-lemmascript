@@ -3,6 +3,8 @@
 -/
 import LemmaScript
 
+namespace LS.«compaction-cli»
+
 /-- Opaque carrier for `unknown`-typed values (mirrors Dafny's `type Unknown(==, 0)`). -/
 opaque Unknown : Type
 
@@ -203,3 +205,5 @@ def isTurnStartEntry (entry : SessionEntry) : Bool :=
     (sessionEntryToContextMessages entry).any Pure.isTurnStartMessage
 
 end Pure
+
+end LS.«compaction-cli»

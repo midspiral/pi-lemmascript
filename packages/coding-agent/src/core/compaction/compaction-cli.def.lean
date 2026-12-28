@@ -6,6 +6,8 @@ import «compaction-cli.types»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.«compaction-cli»
+
 method isToolResultMessage (entry : SessionEntry) returns (res : Bool)
   do
     return Pure.isToolResultMessage entry
@@ -144,3 +146,5 @@ method findCutPoint (entries : Array SessionEntry) (startIndex : Int) (endIndex 
         return _t3)
     let turnStartIndex := _branch0
     return { firstKeptEntryIndex := cutIndex, turnStartIndex := turnStartIndex, isSplitTurn := !(startsTurn) && turnStartIndex ≠ -1 }
+
+end LS.«compaction-cli»

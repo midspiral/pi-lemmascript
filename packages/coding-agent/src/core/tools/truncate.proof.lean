@@ -2,6 +2,8 @@ import «truncate.def»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.truncate
+
 prove_correct truncateHead by
   velvet_vcgen [truncateHead] with
     (expose_names
@@ -12,3 +14,5 @@ prove_correct truncateHead by
 
 prove_correct truncateTail by
   velvet_vcgen [truncateTail] with finish
+
+end LS.truncate

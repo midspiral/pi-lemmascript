@@ -6,6 +6,8 @@ import «compaction.types»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.compaction
+
 method isToolResultMessage (entry : SessionTreeEntry) returns (res : Bool)
   do
     return Pure.isToolResultMessage entry
@@ -151,3 +153,5 @@ method findCutPoint (entries : Array SessionTreeEntry) (startIndex : Int) (endIn
         return _t1)
     let turnStartIndex := _branch0
     return { firstKeptEntryIndex := cutIndex, turnStartIndex := turnStartIndex, isSplitTurn := !(isUserMessage) && turnStartIndex ≠ -1 }
+
+end LS.compaction

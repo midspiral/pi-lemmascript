@@ -3,6 +3,8 @@
 -/
 import LemmaScript
 
+namespace LS.compaction
+
 /-- Opaque carrier for `unknown`-typed values (mirrors Dafny's `type Unknown(==, 0)`). -/
 opaque Unknown : Type
 
@@ -171,3 +173,5 @@ def isTurnStarter (entry : SessionTreeEntry) : Bool :=
   (match entry with | .branch_summary .. => true | _ => false) || (match entry with | .custom_message .. => true | _ => false) || (match entry with | .message .. => true | _ => false) && (((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.user || ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.bashExecution)
 
 end Pure
+
+end LS.compaction

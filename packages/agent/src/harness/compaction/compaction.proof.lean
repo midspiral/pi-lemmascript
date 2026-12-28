@@ -2,6 +2,8 @@ import «compaction.def»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.compaction
+
 -- Spec predicates (Bool pure mirrors).
 prove_correct isToolResultMessage by
   velvet_vcgen [isToolResultMessage] with finish [Pure.isToolResultMessage]
@@ -43,3 +45,5 @@ prove_correct findCutPoint by
          | (simp only [Pure.isToolResultMessage]
             split <;> simp_all)))
 end LoopProofs
+
+end LS.compaction

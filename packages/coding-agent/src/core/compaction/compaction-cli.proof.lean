@@ -2,6 +2,8 @@ import «compaction-cli.def»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.«compaction-cli»
+
 -- Bridge lemmas: connect main's `sessionEntryToContextMessages(...).some(...)` /
 -- isTurnStartEntry checks to the entry.type-level specs, via the spec axiom.
 
@@ -93,3 +95,5 @@ prove_correct findCutPoint by
               · exact absurd h2 h
               · exact ⟨by omega, by omega, ha, hb, hc⟩)))
 end LoopProofs
+
+end LS.«compaction-cli»

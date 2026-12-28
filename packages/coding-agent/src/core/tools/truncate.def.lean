@@ -6,6 +6,8 @@ import «truncate.types»
 
 set_option velvet.semantics.termination "total"
 
+namespace LS.truncate
+
 def DEFAULT_MAX_LINES : Int := 2000
 
 def DEFAULT_MAX_BYTES : Int := 50 * 1024
@@ -99,3 +101,5 @@ method truncateTail (content : String) (options : TruncationOptions) returns (re
     let outputContent := (String.intercalate "\n" outputLinesArr.toList)
     let finalOutputBytes := Buffer_byteLength outputContent "utf-8"
     return { content := outputContent, truncated := true, truncatedBy := some truncatedBy, totalLines := totalLines, totalBytes := totalBytes, outputLines := outputLinesArr.size, outputBytes := finalOutputBytes, lastLinePartial := lastLinePartial, firstLineExceedsLimit := false, maxLines := maxLines, maxBytes := maxBytes }
+
+end LS.truncate

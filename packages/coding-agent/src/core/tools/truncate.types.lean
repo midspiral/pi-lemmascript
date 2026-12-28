@@ -3,6 +3,8 @@
 -/
 import LemmaScript
 
+namespace LS.truncate
+
 structure TruncationResult where
   content : String
   truncated : Bool
@@ -29,3 +31,5 @@ opaque splitLinesForCounting (content : String) : Array String
 @[grind] axiom splitLinesForCounting_spec (content : String) : (content.length > 0 → (splitLinesForCounting content).size > 0)
 
 opaque truncateStringToBytesFromEnd (str : String) (maxBytes : Int) : String
+
+end LS.truncate

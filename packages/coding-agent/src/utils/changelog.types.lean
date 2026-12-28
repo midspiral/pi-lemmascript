@@ -3,6 +3,8 @@
 -/
 import LemmaScript
 
+namespace LS.changelog
+
 structure ChangelogEntry where
   major : Int
   minor : Int
@@ -22,3 +24,5 @@ def compareVersions (v1 : ChangelogEntry) (v2 : ChangelogEntry) : Int :=
       (v1.patch : Int) - (v2.patch : Int)
 
 end Pure
+
+end LS.changelog
