@@ -48,7 +48,7 @@ method findValidCutPoints (entries : Array SessionEntry) (startIndex : Int) (end
         i := i + 1
       else
         if (sessionEntryToContextMessages entry).any Pure.isCutPointMessage then
-          cutPoints := Array.push cutPoints i
+          cutPoints := _root_.Array.push cutPoints i
         i := i + 1
     return cutPoints
 

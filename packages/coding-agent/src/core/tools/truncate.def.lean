@@ -46,12 +46,12 @@ method truncateHead (content : String) (options : TruncationOptions) returns (re
       if outputBytesCount + lineBytes > maxBytes then
         truncatedBy := "bytes"
         break
-      outputLinesArr := Array.push outputLinesArr line
+      outputLinesArr := _root_.Array.push outputLinesArr line
       outputBytesCount := outputBytesCount + lineBytes
       i := i + 1
     if outputLinesArr.size ≥ maxLines && outputBytesCount ≤ maxBytes then
       truncatedBy := "lines"
-    let outputContent := (String.intercalate "\n" outputLinesArr.toList)
+    let outputContent := (_root_.String.intercalate "\n" outputLinesArr.toList)
     let finalOutputBytes := Buffer_byteLength outputContent "utf-8"
     return { content := outputContent, truncated := true, truncatedBy := some truncatedBy, totalLines := totalLines, totalBytes := totalBytes, outputLines := outputLinesArr.size, outputBytes := finalOutputBytes, lastLinePartial := false, firstLineExceedsLimit := false, maxLines := maxLines, maxBytes := maxBytes }
 
@@ -98,7 +98,7 @@ method truncateTail (content : String) (options : TruncationOptions) returns (re
       i := (i : Int) - (1 : Int)
     if outputLinesArr.size ≥ maxLines && outputBytesCount ≤ maxBytes then
       truncatedBy := "lines"
-    let outputContent := (String.intercalate "\n" outputLinesArr.toList)
+    let outputContent := (_root_.String.intercalate "\n" outputLinesArr.toList)
     let finalOutputBytes := Buffer_byteLength outputContent "utf-8"
     return { content := outputContent, truncated := true, truncatedBy := some truncatedBy, totalLines := totalLines, totalBytes := totalBytes, outputLines := outputLinesArr.size, outputBytes := finalOutputBytes, lastLinePartial := lastLinePartial, firstLineExceedsLimit := false, maxLines := maxLines, maxBytes := maxBytes }
 

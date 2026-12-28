@@ -32,23 +32,23 @@ method findValidCutPoints (entries : Array SessionTreeEntry) (startIndex : Int) 
     do
       let entry := entries[i.toNat]!
       if (match entry with | .message .. => true | _ => false) then
-        let role := ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role
+        let role := ((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role
         if role = Role.bashExecution then
-          cutPoints := Array.push cutPoints i
+          cutPoints := _root_.Array.push cutPoints i
         else if role = Role.custom then
-          cutPoints := Array.push cutPoints i
+          cutPoints := _root_.Array.push cutPoints i
         else
           if role = Role.branchSummary then
-            cutPoints := Array.push cutPoints i
+            cutPoints := _root_.Array.push cutPoints i
           else if role = Role.compactionSummary then
-            cutPoints := Array.push cutPoints i
+            cutPoints := _root_.Array.push cutPoints i
           else
             if role = Role.user then
-              cutPoints := Array.push cutPoints i
+              cutPoints := _root_.Array.push cutPoints i
             else if role = Role.assistant then
-              cutPoints := Array.push cutPoints i
+              cutPoints := _root_.Array.push cutPoints i
       if (match entry with | .branch_summary .. => true | _ => false) || (match entry with | .custom_message .. => true | _ => false) then
-        cutPoints := Array.push cutPoints i
+        cutPoints := _root_.Array.push cutPoints i
       i := i + 1
     return cutPoints
 
@@ -70,7 +70,7 @@ method findTurnStartIndex (entries : Array SessionTreeEntry) (entryIndex : Int) 
         _loopRet := some i
         break
       if (match entry with | .message .. => true | _ => false) then
-        let role := ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role
+        let role := ((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role
         if role = Role.user || role = Role.bashExecution then
           _loopRet := some i
           break
@@ -108,7 +108,7 @@ method findCutPoint (entries : Array SessionTreeEntry) (startIndex : Int) (endIn
     do
       let entry := entries[i.toNat]!
       if (match entry with | .message .. => true | _ => false) then
-        let messageTokens := estimateTokens (match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))
+        let messageTokens := estimateTokens (match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))
         accumulatedTokens := accumulatedTokens + messageTokens
         if accumulatedTokens ≥ keepRecentTokens then
           let mut c : Nat := 0
@@ -144,7 +144,7 @@ method findCutPoint (entries : Array SessionTreeEntry) (startIndex : Int) (endIn
       else
         cutIndex := (cutIndex : Int) - (1 : Int)
     let cutEntry := entries[cutIndex.toNat]!
-    let isUserMessage := (match cutEntry with | .message .. => true | _ => false) && ((match cutEntry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.user
+    let isUserMessage := (match cutEntry with | .message .. => true | _ => false) && ((match cutEntry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role = Role.user
     let _branch0 : Int ← (do
       if isUserMessage then
         return -1

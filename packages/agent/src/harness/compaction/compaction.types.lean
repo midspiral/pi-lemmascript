@@ -167,10 +167,10 @@ opaque estimateTokens (message : AgentMessage) : Int
 namespace Pure
 
 def isToolResultMessage (entry : SessionTreeEntry) : Bool :=
-  (match entry with | .message .. => true | _ => false) && ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.toolResult
+  (match entry with | .message .. => true | _ => false) && ((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role = Role.toolResult
 
 def isTurnStarter (entry : SessionTreeEntry) : Bool :=
-  (match entry with | .branch_summary .. => true | _ => false) || (match entry with | .custom_message .. => true | _ => false) || (match entry with | .message .. => true | _ => false) && (((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.user || ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.bashExecution)
+  (match entry with | .branch_summary .. => true | _ => false) || (match entry with | .custom_message .. => true | _ => false) || (match entry with | .message .. => true | _ => false) && (((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role = Role.user || ((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role = Role.bashExecution)
 
 end Pure
 

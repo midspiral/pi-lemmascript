@@ -153,12 +153,12 @@ opaque createCompactionSummaryMessage (summary : String) (tokensBefore : Int) (t
 opaque estimateTokens (message : AgentMessage) : Int
 
 opaque sessionEntryToContextMessages (entry : SessionEntry) : Array AgentMessage
-@[grind] axiom sessionEntryToContextMessages_spec (entry : SessionEntry) : ((match entry with | .message .. => true | _ => false) → (sessionEntryToContextMessages entry).size ≥ 1) ∧ (∀ k : Nat, k < (sessionEntryToContextMessages entry).size → (match entry with | .message .. => false | _ => true) ∨ ((sessionEntryToContextMessages entry)[k]!).role = ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role) ∧ (∀ k : Nat, k < (sessionEntryToContextMessages entry).size → (match entry with | .custom_message .. => false | _ => true) ∨ ((sessionEntryToContextMessages entry)[k]!).role = Role.custom) ∧ (∀ k : Nat, k < (sessionEntryToContextMessages entry).size → (match entry with | .branch_summary .. => false | _ => true) ∨ ((sessionEntryToContextMessages entry)[k]!).role = Role.branchSummary) ∧ ((match entry with | .message .. => true | _ => false) ∨ (match entry with | .custom_message .. => true | _ => false) ∨ (match entry with | .branch_summary .. => true | _ => false) ∨ (match entry with | .compaction .. => true | _ => false) ∨ (sessionEntryToContextMessages entry).size = 0)
+@[grind] axiom sessionEntryToContextMessages_spec (entry : SessionEntry) : ((match entry with | .message .. => true | _ => false) → (sessionEntryToContextMessages entry).size ≥ 1) ∧ (∀ k : Nat, k < (sessionEntryToContextMessages entry).size → (match entry with | .message .. => false | _ => true) ∨ ((sessionEntryToContextMessages entry)[k]!).role = ((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role) ∧ (∀ k : Nat, k < (sessionEntryToContextMessages entry).size → (match entry with | .custom_message .. => false | _ => true) ∨ ((sessionEntryToContextMessages entry)[k]!).role = Role.custom) ∧ (∀ k : Nat, k < (sessionEntryToContextMessages entry).size → (match entry with | .branch_summary .. => false | _ => true) ∨ ((sessionEntryToContextMessages entry)[k]!).role = Role.branchSummary) ∧ ((match entry with | .message .. => true | _ => false) ∨ (match entry with | .custom_message .. => true | _ => false) ∨ (match entry with | .branch_summary .. => true | _ => false) ∨ (match entry with | .compaction .. => true | _ => false) ∨ (sessionEntryToContextMessages entry).size = 0)
 
 namespace Pure
 
 def isToolResultMessage (entry : SessionEntry) : Bool :=
-  (match entry with | .message .. => true | _ => false) && ((match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))).role = Role.toolResult
+  (match entry with | .message .. => true | _ => false) && ((match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))).role = Role.toolResult
 
 def isTurnStartMessage (message : AgentMessage) : Bool :=
   match message.role with
@@ -178,7 +178,7 @@ def isTurnStartMessage (message : AgentMessage) : Bool :=
     false
 
 def isTurnStarter (entry : SessionEntry) : Bool :=
-  (match entry with | .branch_summary .. => true | _ => false) || (match entry with | .custom_message .. => true | _ => false) || (match entry with | .message .. => true | _ => false) && isTurnStartMessage (match entry with | .message _v _ _ _ => _v | _ => (default : AgentMessage))
+  (match entry with | .branch_summary .. => true | _ => false) || (match entry with | .custom_message .. => true | _ => false) || (match entry with | .message .. => true | _ => false) && isTurnStartMessage (match entry with | .message _v _ _ _ => _v | _ => (_root_.Inhabited.default : AgentMessage))
 
 def isCutPointMessage (message : AgentMessage) : Bool :=
   match message.role with
